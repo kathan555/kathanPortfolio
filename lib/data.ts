@@ -5,7 +5,7 @@ export const personalInfo = {
   email: "patel.kathan555@gmail.com",
   phone: "(+91) 7600410895",
   github: "https://github.com/kathan555",
-  linkedin: "https://www.linkedin.com/in/kathan-patel-92215213a/",
+  linkedin: "https://www.linkedin.com/in/kathanpatel-dev/",
   portfolio: "https://kathan555.github.io/professional-flyer/",
   location: "Ahmedabad, India",
   yearsExp: "8+",
@@ -149,8 +149,8 @@ export const experiences = [
     id: 2,
     role: "Senior Engineer (SE-1)",
     company: "Parkar Digital",
-    period: "Feb 2023 – Mar 2024",
-    duration: "1 yr 2 mos",
+    period: "Feb 2023 – Nov 2023",
+    duration: "10 mos",
     type: "past",
     achievements: [
       "Designed and built secure, high-performance applications using .NET technologies to meet client needs.",
@@ -162,7 +162,7 @@ export const experiences = [
   },
   {
     id: 3,
-    role: "Senior Software Developer",
+    role: "Software Engineer",
     company: "Digip Technologies",
     period: "Mar 2018 – Feb 2023",
     duration: "5 yrs",
@@ -222,7 +222,7 @@ export const projects = [
     id: 3,
     title: "King & Shaxson",
     subtitle: "High-Performance Desktop Trading Platform",
-    period: "Feb 2024 – Present",
+    period: "Mar 2024 – Present",
     domain: "Fintech",
     domainColor: "purple",
     description:
@@ -241,7 +241,7 @@ export const projects = [
     id: 4,
     title: "Brook Furniture Rental",
     subtitle: "E-Commerce Rental Platform",
-    period: "Apr 2023 – Jan 2024",
+    period: "Apr 2023 – Nov 2023",
     domain: "E-Commerce",
     domainColor: "orange",
     description:
