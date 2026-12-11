@@ -145,7 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   },
                   "sameAs": [
                     "https://github.com/kathan555",
-                    "https://www.linkedin.com/in/kathan-patel-92215213a/"
+                    "https://www.linkedin.com/in/kathanpatel-dev/"
                   ]
                 },
                 {

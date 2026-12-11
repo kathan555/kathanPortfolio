@@ -27,9 +27,9 @@ const stats = [
   },
   {
     value:   2,
-    suffix:  "",
-    label:   "Companies led as Tech Lead",
-    sub:     "Digip Technologies, Parkar Digital + 1",
+    suffix:  "+",
+    label:   "Years as Technical Lead",
+    sub:     "Digip Technologies, since March 2024",
     icon:    <Users      className="w-5 h-5" />,
     color:   "purple",
   },
@@ -80,8 +80,8 @@ const principles = [
 // ── Where I have worked ───────────────────────────────────────────────────────
 const timeline = [
   { year: "2024–Now", role: "Technical Lead",        company: "Digip Technologies",  type: "current" },
-  { year: "2023–24",  role: "Senior Engineer (SE-1)", company: "Parkar Digital",      type: "past"    },
-  { year: "2018–23",  role: "Senior Developer",       company: "Digip Technologies",  type: "past"    },
+  { year: "2023",     role: "Senior Engineer (SE-1)", company: "Parkar Digital",      type: "past"    },
+  { year: "2018–23",  role: "Software Engineer",      company: "Digip Technologies",  type: "past"    },
 ];
 
 const colorMap: Record<string, string> = {
