@@ -92,9 +92,14 @@ export function LeadCapturePopup({ postTitle, postSlug, variant = "business" }: 
       // ignore malformed localStorage values
     }
 
-    const timer = setTimeout(() => setVisible(true), TRIGGER_DELAY_MS);
+    const timer = setTimeout(() => {
+      setVisible(true);
+      // Counted per post, so it can be set against generate_lead: of the
+      // readers who stay long enough to see the ask, how many take it.
+      sendGAEvent("event", "popup_shown", { popup_variant: variant, post_slug: postSlug });
+    }, TRIGGER_DELAY_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [postSlug, variant]);
 
   /* ── Dismiss handler ── */
   const dismiss = useCallback(() => {
