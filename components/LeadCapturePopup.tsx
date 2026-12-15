@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import {
   X,
   Mail,
@@ -137,6 +138,12 @@ export function LeadCapturePopup({ postTitle, postSlug, variant = "business" }: 
       }
 
       setSubmitted(true);
+      // GA's recommended lead event, so sign-ups show up per post next to the
+      // pageviews (the row itself is in Supabase blog_leads).
+      sendGAEvent("event", "generate_lead", {
+        lead_source: isBusiness ? "blog_popup" : "blog_newsletter",
+        post_slug: postSlug,
+      });
       try {
         localStorage.setItem(
           STORAGE_KEY,

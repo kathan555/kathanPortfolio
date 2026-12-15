@@ -17,6 +17,12 @@ export type CodeBlock     = { type: "code";     language: string; content: strin
 export type QuoteBlock    = { type: "quote";    content: string; author?: string };
 export type SvgBlock      = { type: "svg";      content: string; alt?: string };
 export type DividerBlock  = { type: "divider" };
+/** Highlighted box, e.g. a "Short answer" at the top of a post. content is HTML, like TextBlock. */
+export type CalloutBlock  = { type: "callout";  title?: string; content: string };
+/** Mid-article call to action. id names it in GA (cta_click → cta_id "post_inline:<id>:primary").
+    An href of "@booking" means the call-booking link in lib/data.ts. */
+export type CtaLink       = { href: string; label: string };
+export type CtaBlock      = { type: "cta"; id: string; eyebrow?: string; title: string; body: string; primary: CtaLink; secondary?: CtaLink };
 
 export type ContentBlock =
   | HeadingBlock
@@ -27,7 +33,9 @@ export type ContentBlock =
   | CodeBlock
   | QuoteBlock
   | SvgBlock
-  | DividerBlock;
+  | DividerBlock
+  | CalloutBlock
+  | CtaBlock;
 
 // ─── Blog Post Type ───────────────────────────────────────────────────────────
 export type BlogPost = {

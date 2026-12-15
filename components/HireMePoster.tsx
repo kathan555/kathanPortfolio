@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TrackedLink } from "@/components/TrackedLink";
 import { HeartHandshake, ArrowRight, Code2, Rocket, Users } from "lucide-react";
 
 /* ── Hire / refer me promo ──
@@ -87,9 +87,11 @@ export function HireMePoster() {
 
           {/* Animated gradient border frame */}
           <div className="relative rounded-2xl bg-[linear-gradient(120deg,theme(colors.blue.500),theme(colors.rose.400),theme(colors.blue.600),theme(colors.rose.400),theme(colors.blue.500))] bg-[length:300%_300%] p-px shadow-xl shadow-blue-500/20 animate-border-flow motion-reduce:animate-none">
-            <Link
+            <TrackedLink
               href="/hire"
-              aria-label="Hire me, or refer me to someone in your circle"
+              ctaId="hire_poster:hire"
+              location="hire_poster"
+              ariaLabel="Hire me, or refer me to someone in your circle"
               className="group relative flex min-h-[540px] w-full flex-col items-center overflow-hidden rounded-[15px] bg-card/95 p-5 text-center no-underline backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1"
             >
               {/* Ambient glow + top accent */}
@@ -160,7 +162,7 @@ export function HireMePoster() {
                 Hire or refer me
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </span>
-            </Link>
+            </TrackedLink>
           </div>
         </div>
       </div>
@@ -179,9 +181,11 @@ export function HireMeInlineCard() {
   return (
     <div className="mt-8 min-[1440px]:hidden">
       <div className="rounded-2xl bg-[linear-gradient(120deg,theme(colors.blue.500),theme(colors.rose.400),theme(colors.blue.600),theme(colors.rose.400),theme(colors.blue.500))] bg-[length:300%_300%] p-px shadow-lg shadow-blue-500/10 animate-border-flow motion-reduce:animate-none">
-        <Link
+        <TrackedLink
           href="/hire"
-          aria-label="Hire me, or refer me to someone in your circle"
+          ctaId="hire_card:hire"
+          location="hire_card"
+          ariaLabel="Hire me, or refer me to someone in your circle"
           className="group relative block overflow-hidden rounded-[15px] bg-card/95 p-5 no-underline backdrop-blur-xl sm:p-6"
         >
           {/* Header: icon + headline + availability badge */}
@@ -224,7 +228,7 @@ export function HireMeInlineCard() {
             Hire or refer me
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>
-        </Link>
+        </TrackedLink>
       </div>
     </div>
   );

@@ -6,7 +6,9 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { SectionArt } from "@/components/SectionArt";
 import { LeadCapturePopup } from "@/components/LeadCapturePopup";
 import { HireMePoster, HireMeInlineCard } from "@/components/HireMePoster";
-import { getAllSlugs, getPostBySlug, getAllPosts, type ContentBlock } from "@/lib/blog";
+import { TrackedLink } from "@/components/TrackedLink";
+import { getAllSlugs, getPostBySlug, getAllPosts, type ContentBlock, type CtaBlock } from "@/lib/blog";
+import { personalInfo } from "@/lib/data";
 import { jsonLd } from "@/lib/utils";
 
 export const revalidate = 60;
@@ -20,12 +22,15 @@ function readingTime(post: { content?: unknown[]; excerpt?: string | null; title
     .map((block) => {
       if (!block || typeof block !== "object") return "";
 
-      const candidate = block as { content?: unknown; title?: unknown; caption?: unknown };
+      const candidate = block as { type?: unknown; content?: unknown; title?: unknown; caption?: unknown };
+      // A diagram's SVG markup isn't reading: counting it added minutes to posts with charts.
+      if (candidate.type === "svg") return "";
       return [candidate.content, candidate.title, candidate.caption]
         .filter((value): value is string => typeof value === "string")
         .join(" ");
     })
     .join(" ")
+    .replace(/<[^>]+>/g, " ") // tags and link URLs in text blocks aren't words either
     .trim();
 
   const fallbackText = [post.title ?? "", post.excerpt ?? ""].join(" ").trim();
@@ -232,9 +237,72 @@ function BlockRenderer({ block }: { block: ContentBlock }) {
         </figure>
       );
 
+    case "callout":
+      return (
+        <div className="my-8 rounded-2xl border border-blue-500/30 bg-blue-500/[0.06] px-5 py-5 sm:px-6">
+          {/* Not a heading: the box is a summary, not a section of the outline. */}
+          {block.title && (
+            <div className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-blue-400">
+              {block.title}
+            </div>
+          )}
+          <p className="!mb-0 !text-foreground" dangerouslySetInnerHTML={{ __html: block.content }} />
+        </div>
+      );
+
+    case "cta":
+      return <InlineCTA block={block} />;
+
     default:
       return null;
   }
+}
+
+/* ── Mid-article CTA (the "cta" content block) ──
+   The end-of-post CTA sits after the whole article, where few readers arrive.
+   This one goes where the post itself raises the need, e.g. right after the
+   part that explains why a free prototype can't go to production as-is.
+   Inside .blog-content, so link colour and underline are overridden. */
+function resolveCtaHref(href: string) {
+  return href === "@booking" ? personalInfo.calendarBookingUrl : href;
+}
+
+function InlineCTA({ block }: { block: CtaBlock }) {
+  const ctaId = `post_inline:${block.id}`;
+  return (
+    <div className="my-10 rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-500/[0.07] to-rose-500/[0.05] p-5 sm:p-6">
+      {block.eyebrow && (
+        <div className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-blue-400">
+          {block.eyebrow}
+        </div>
+      )}
+      <div className="mb-2 font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
+        {block.title}
+      </div>
+      <div className="mb-5 text-[15px] leading-relaxed text-muted-foreground">{block.body}</div>
+      <div className="flex flex-wrap gap-3">
+        <TrackedLink
+          href={resolveCtaHref(block.primary.href)}
+          ctaId={`${ctaId}:primary`}
+          location="post_inline"
+          className="group inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-2.5 text-sm font-semibold !text-white !no-underline shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5 hover:bg-blue-600"
+        >
+          {block.primary.label}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </TrackedLink>
+        {block.secondary && (
+          <TrackedLink
+            href={resolveCtaHref(block.secondary.href)}
+            ctaId={`${ctaId}:secondary`}
+            location="post_inline"
+            className="inline-flex items-center gap-2 rounded-xl border border-blue-500/40 px-5 py-2.5 text-sm font-medium !text-blue-400 !no-underline transition-all hover:-translate-y-0.5 hover:bg-blue-500/10"
+          >
+            {block.secondary.label}
+          </TrackedLink>
+        )}
+      </div>
+    </div>
+  );
 }
 
 /* ── Contextual end-of-post CTA ──
@@ -270,6 +338,7 @@ const POST_CTAS: Record<
 
 function PostCTA({ audience }: { audience: PostAudience }) {
   const cta = POST_CTAS[audience];
+  const ctaId = `post_end:${audience}`;
   return (
     <div className="mt-12 glass-card rounded-2xl p-7 sm:p-8 border-blue-500/20 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-rose-500/5 pointer-events-none" />
@@ -286,19 +355,23 @@ function PostCTA({ audience }: { audience: PostAudience }) {
           {cta.body}
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link
+          <TrackedLink
             href={cta.primary.href}
+            ctaId={`${ctaId}:primary`}
+            location="post_end"
             className="group inline-flex items-center gap-2 px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-xl transition-all shadow-lg shadow-blue-500/25 hover:-translate-y-0.5"
           >
             {cta.primary.label}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-          <Link
+          </TrackedLink>
+          <TrackedLink
             href={cta.secondary.href}
+            ctaId={`${ctaId}:secondary`}
+            location="post_end"
             className="inline-flex items-center gap-2 px-6 py-3 border border-blue-500/40 text-blue-400 hover:bg-blue-500/10 font-medium rounded-xl transition-all hover:-translate-y-0.5"
           >
             {cta.secondary.label}
-          </Link>
+          </TrackedLink>
         </div>
       </div>
     </div>
