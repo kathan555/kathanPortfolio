@@ -92,6 +92,17 @@ function getPostAudience(post: { title: string; tags: string[] }): PostAudience 
   return "dev";
 }
 
+/* Readers of the free-API posts (tag "Free API" / "FreeAPI": the Gemini,
+   Claude and free-AI-APIs guides, the site's top traffic) want free AI, not a
+   developer, and never left an email. Their popup asks for a YouTube
+   subscribe instead (2026-12-15); the end-of-post CTA is unchanged. */
+const FREE_API_TAG_RE = /^free\s*api$/i;
+
+function getPopupVariant(post: { tags: string[] }, audience: PostAudience) {
+  if (post.tags.some((t) => FREE_API_TAG_RE.test(t.trim()))) return "youtube" as const;
+  return audience === "business" ? ("business" as const) : ("developer" as const);
+}
+
 /* ── YouTube / Vimeo ID helpers ── */
 function getYouTubeId(url: string): string | null {
   const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&\s]+)/);
@@ -138,6 +149,21 @@ function BlockRenderer({ block }: { block: ContentBlock }) {
     case "video": {
       const ytId = block.platform === "youtube" ? getYouTubeId(block.url) : null;
       const vmId = block.platform === "vimeo" ? getVimeoId(block.url) : null;
+
+      // A Short is upright (9:16): a centred, phone-width frame instead of a
+      // 16:9 box with black bars down both sides.
+      if (ytId && /youtube\.com\/shorts\//.test(block.url))
+        return (
+          <div className="my-6 mx-auto w-full max-w-[340px] aspect-[9/16] rounded-xl overflow-hidden border border-border">
+            <iframe
+              className="w-full h-full"
+              src={`https://www.youtube.com/embed/${ytId}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              title={block.title ?? "YouTube Short"}
+            />
+          </div>
+        );
 
       if (ytId)
         return (
@@ -576,7 +602,7 @@ export default async function BlogPostPage({ params }: Props) {
       <LeadCapturePopup
         postTitle={post.title}
         postSlug={post.slug}
-        variant={audience === "business" ? "business" : "developer"}
+        variant={getPopupVariant(post, audience)}
       />
     </div>
   );

@@ -11,11 +11,13 @@ import {
   Send,
   CheckCircle2,
   MessageSquare,
+  Play,
 } from "lucide-react";
 
 /* ── Constants ── */
 const STORAGE_KEY = "kp_lead_popup";
 const TRIGGER_DELAY_MS = 90_000; // 1.5 minute
+const YOUTUBE_SUBSCRIBE = "https://www.youtube.com/@TechNewsUpdateByKathan?sub_confirmation=1";
 
 interface LeadForm {
   name: string;
@@ -28,8 +30,11 @@ interface LeadForm {
 /* ── Variants ──
    "business"  — full project-inquiry form (phone, company, message).
    "developer" — light ask for tutorial readers: name + email only, framed
-                 as content updates rather than a sales conversation. */
-type Variant = "developer" | "business";
+                 as content updates rather than a sales conversation.
+   "youtube"   — the free-API posts (2026-12-15): their readers want free AI, not
+                 a developer, and never left an email, so the ask is the YouTube
+                 channel instead: one button, no form. */
+type Variant = "developer" | "business" | "youtube";
 
 const COPY: Record<
   Variant,
@@ -50,6 +55,14 @@ const COPY: Record<
     button:   "Keep me posted",
     footnote: "No spam, ever. One email per new post, unsubscribe anytime.",
     success:  "You'll hear from me when the next guide is out.",
+  },
+  youtube: {
+    eyebrow:  "▶ On YouTube",
+    title:    "Google keeps changing the free tier",
+    body:     "Short videos on what changed and what it means for your app, checked against the source. Free, no email needed.",
+    button:   "Subscribe on YouTube",
+    footnote: "Opens YouTube in a new tab.",
+    success:  "",
   },
 };
 
@@ -166,6 +179,23 @@ export function LeadCapturePopup({ postTitle, postSlug, variant = "business" }: 
     }
   };
 
+  /* ── YouTube variant: the click is the conversion ──
+     Counted like the other CTAs (cta_click, location "popup"), and the popup
+     then stays closed for good, as after a form submit. */
+  const handleSubscribe = () => {
+    sendGAEvent("event", "cta_click", {
+      cta_id: "popup:youtube:subscribe",
+      cta_location: "popup",
+      link_url: YOUTUBE_SUBSCRIBE,
+    });
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ status: "submitted", ts: Date.now() }));
+    } catch {
+      // ignore
+    }
+    setVisible(false);
+  };
+
   /* ── Field helper ── */
   const field = (key: keyof LeadForm, value: string) =>
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -228,7 +258,24 @@ export function LeadCapturePopup({ postTitle, postSlug, variant = "business" }: 
                 </p>
               </div>
 
-              {/* Fields */}
+              {variant === "youtube" ? (
+                <div className="space-y-2.5">
+                  <a
+                    href={YOUTUBE_SUBSCRIBE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleSubscribe}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-red-600 hover:bg-red-500 text-white text-sm font-semibold rounded-xl transition-all duration-200 active:scale-[0.98]"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    {copy.button}
+                  </a>
+                  <p className="text-center text-xs text-muted-foreground/50 pt-0.5">
+                    {copy.footnote}
+                  </p>
+                </div>
+              ) : (
+              /* Fields */
               <div className="space-y-2.5">
                 {/* Name */}
                 <div className="relative">
@@ -324,6 +371,7 @@ export function LeadCapturePopup({ postTitle, postSlug, variant = "business" }: 
                   {copy.footnote}
                 </p>
               </div>
+              )}
             </>
           )}
         </div>
