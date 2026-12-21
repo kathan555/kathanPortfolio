@@ -11,7 +11,10 @@ import { getAllSlugs, getPostBySlug, getAllPosts, type ContentBlock, type CtaBlo
 import { personalInfo } from "@/lib/data";
 import { jsonLd } from "@/lib/utils";
 
-export const revalidate = 60;
+// 1 hour, not 60s: each regeneration is a Vercel "ISR Write", and the free
+// tier caps them. Post content is near-static, so an hourly window keeps us
+// well under the limit while new posts still render on first visit (fallback).
+export const revalidate = 3600;
 
 type Props = { params: Promise<{ slug: string }> };
 

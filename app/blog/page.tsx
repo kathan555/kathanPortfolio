@@ -39,7 +39,10 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+// 1 hour, not 60s: at 60s this index regenerated up to 1,440×/day under
+// traffic, each one a Vercel "ISR Write". Hourly still surfaces new posts
+// within the hour without a redeploy, at ~24 writes/day.
+export const revalidate = 3600;
 
 function readingTime(post: { content?: unknown[]; excerpt?: string | null; title?: string }) {
   const blocks = Array.isArray(post.content) ? post.content : [];
