@@ -49,7 +49,23 @@ export type BlogPost = {
   published: boolean;
   published_at: string | null;
   created_at: string;
+  /** Set by a trigger when title, excerpt, content, cover or tags change. Absent before the column existed. */
+  updated_at?: string | null;
 };
+
+/* When a post last changed for readers: the later of its publish date and its
+   last content edit. An edit made while it was still a draft predates
+   published_at, so the publish date wins there. */
+export function postLastModified(post: {
+  published_at: string | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+}): string | null {
+  const dates = [post.published_at ?? post.created_at, post.updated_at]
+    .filter((d): d is string => !!d)
+    .sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
+  return dates[0] ?? null;
+}
 
 // ─── Queries ─────────────────────────────────────────────────────────────────
 export async function getAllPosts(): Promise<BlogPost[]> {
@@ -89,15 +105,26 @@ export async function getAllSlugs(): Promise<string[]> {
   return (data ?? []).map((r: { slug: string }) => r.slug);
 }
 
-export async function getAllPostsMeta(): Promise<{ slug: string; publishedAt: string | null }[]> {
-  const { data } = await getSupabase()
-    .from("blog_posts")
-    .select("slug, published_at")
-    .eq("published", true)
-    .order("published_at", { ascending: false });
+export type PostMeta = { slug: string; publishedAt: string | null; lastModified: string | null };
 
-  return (data ?? []).map((p) => ({
-    slug:        p.slug,
-    publishedAt: p.published_at,
+export async function getAllPostsMeta(): Promise<PostMeta[]> {
+  const query = (columns: string) =>
+    getSupabase()
+      .from("blog_posts")
+      .select(columns)
+      .eq("published", true)
+      .order("published_at", { ascending: false });
+
+  /* updated_at is added by hand-run SQL, so a deploy can reach production before
+     the column exists. Asking for a missing column fails the whole query, which
+     would empty the blog half of the sitemap; fall back to the publish date. */
+  let { data, error } = await query("slug, published_at, updated_at");
+  if (error) ({ data, error } = await query("slug, published_at"));
+
+  const rows = (data ?? []) as unknown as { slug: string; published_at: string | null; updated_at?: string | null }[];
+  return rows.map((p) => ({
+    slug:         p.slug,
+    publishedAt:  p.published_at,
+    lastModified: postLastModified(p),
   }));
 }

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import type { PostMeta } from "@/lib/blog";
 
 const BASE = "https://kathanpatel.vercel.app";
 
@@ -6,7 +7,7 @@ const BASE = "https://kathanpatel.vercel.app";
    published in Supabase stay out of it until the next push. */
 export const revalidate = 3600;
 
-async function getBlogPosts(): Promise<{ slug: string; publishedAt: string | null }[]> {
+async function getBlogPosts(): Promise<PostMeta[]> {
   try {
     const { getAllPostsMeta } = await import("@/lib/blog");
     return await getAllPostsMeta();
@@ -60,7 +61,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
     url:             `${BASE}/blog/${post.slug}`,
-    lastModified:    post.publishedAt ? new Date(post.publishedAt) : LAST_MODIFIED.home,
+    /* Last content edit (updated_at, stamped by a DB trigger) or the publish date,
+       whichever is later — so a refreshed post tells crawlers it changed. */
+    lastModified:    post.lastModified ? new Date(post.lastModified) : LAST_MODIFIED.home,
     changeFrequency: "weekly" as const,
     priority:        0.7,
   }));

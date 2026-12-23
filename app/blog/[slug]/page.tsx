@@ -7,7 +7,7 @@ import { SectionArt } from "@/components/SectionArt";
 import { LeadCapturePopup } from "@/components/LeadCapturePopup";
 import { HireMePoster, HireMeInlineCard } from "@/components/HireMePoster";
 import { TrackedLink } from "@/components/TrackedLink";
-import { getAllSlugs, getPostBySlug, getAllPosts, type ContentBlock, type CtaBlock } from "@/lib/blog";
+import { getAllSlugs, getPostBySlug, getAllPosts, postLastModified, type ContentBlock, type CtaBlock } from "@/lib/blog";
 import { personalInfo } from "@/lib/data";
 import { jsonLd } from "@/lib/utils";
 
@@ -414,6 +414,13 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const readTime = readingTime(post);
+  /* Show "Updated" only for a real later edit, not the minutes between insert and publish. */
+  const lastModified = postLastModified(post);
+  const updatedAt =
+    lastModified && post.published_at &&
+    new Date(lastModified).getTime() - new Date(post.published_at).getTime() > 24 * 60 * 60 * 1000
+      ? lastModified
+      : null;
   const audience = getPostAudience(post);
   const postUrl  = `https://kathanpatel.vercel.app/blog/${post.slug}`;
 
@@ -427,7 +434,7 @@ export default async function BlogPostPage({ params }: Props) {
     image: post.cover_image ?? "https://kathanpatel.vercel.app/og-image.png",
     url: postUrl,
     datePublished: post.published_at ?? post.created_at,
-    dateModified: post.published_at ?? post.created_at,
+    dateModified: postLastModified(post) ?? post.created_at,
     keywords: post.tags.join(", "),
     inLanguage: "en",
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
@@ -526,6 +533,18 @@ export default async function BlogPostPage({ params }: Props) {
                       month: "long",
                       year: "numeric",
                     })}
+                  </span>
+                )}
+                {updatedAt && (
+                  <span className="flex items-center gap-1.5">
+                    Updated{" "}
+                    <time dateTime={updatedAt}>
+                      {new Date(updatedAt).toLocaleDateString("en-IN", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}
+                    </time>
                   </span>
                 )}
                 <span className="flex items-center gap-1.5">
