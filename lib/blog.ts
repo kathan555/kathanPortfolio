@@ -1,10 +1,22 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Use a server-side client for SSR/RSC calls
+/* Server-side client for the blog routes.
+
+   Every request opts out of Next's Data Cache (cache: "no-store"). Without this,
+   Next cached each Supabase response for the page's revalidate window, and on
+   Vercel that cache survives deploys, so an edit made in Supabase waited for the
+   page cache AND the data cache to expire: up to ~2 hours, or a manual purge.
+   Now an hourly page regeneration always reads fresh rows.
+
+   no-store would normally switch a route to dynamic rendering. Each route that
+   imports this file (blog index, post page, sitemap) therefore sets
+   `dynamic = "force-static"`, which keeps it static with its hourly ISR window. */
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-  return createClient(url, key);
+  return createClient(url, key, {
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) },
+  });
 }
 
 // ─── Content Block Types ──────────────────────────────────────────────────────

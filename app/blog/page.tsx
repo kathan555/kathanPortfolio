@@ -43,6 +43,9 @@ export const metadata: Metadata = {
 // traffic, each one a Vercel "ISR Write". Hourly still surfaces new posts
 // within the hour without a redeploy, at ~24 writes/day.
 export const revalidate = 3600;
+// Keeps this route static even though lib/blog.ts reads Supabase with
+// cache: "no-store" (fresh rows on every hourly regeneration). See lib/blog.ts.
+export const dynamic = "force-static";
 
 function readingTime(post: { content?: unknown[]; excerpt?: string | null; title?: string }) {
   const blocks = Array.isArray(post.content) ? post.content : [];

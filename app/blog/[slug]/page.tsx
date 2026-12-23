@@ -15,6 +15,9 @@ import { jsonLd } from "@/lib/utils";
 // tier caps them. Post content is near-static, so an hourly window keeps us
 // well under the limit while new posts still render on first visit (fallback).
 export const revalidate = 3600;
+// Keeps this route static even though lib/blog.ts reads Supabase with
+// cache: "no-store" (fresh rows on every hourly regeneration). See lib/blog.ts.
+export const dynamic = "force-static";
 
 type Props = { params: Promise<{ slug: string }> };
 

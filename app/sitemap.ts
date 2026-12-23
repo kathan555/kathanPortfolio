@@ -6,6 +6,9 @@ const BASE = "https://kathanpatel.vercel.app";
 /* Regenerate hourly. Without this the sitemap is built once per deploy, so posts
    published in Supabase stay out of it until the next push. */
 export const revalidate = 3600;
+// Keeps this route static even though lib/blog.ts reads Supabase with
+// cache: "no-store" (fresh rows on every hourly regeneration). See lib/blog.ts.
+export const dynamic = "force-static";
 
 async function getBlogPosts(): Promise<PostMeta[]> {
   try {
