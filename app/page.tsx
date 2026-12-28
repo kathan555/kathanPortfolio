@@ -12,7 +12,7 @@ import { ChapterDivider }     from "@/components/ChapterDivider";
 import { ScrollReveal }       from "@/components/ScrollReveal";
 import { SectionArt }         from "@/components/SectionArt";
 import { DecodeText }         from "@/components/DecodeText";
-import Link                   from "next/link";
+import { TrackedLink }        from "@/components/TrackedLink";
 import type { Metadata }      from "next";
 import { ArrowRight, Calculator } from "lucide-react";
 
@@ -148,9 +148,10 @@ export default function Home() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
+              <TrackedLink
                 href="/hire"
-                prefetch={true}
+                ctaId="home_end:hire"
+                location="home_end"
                 className="
                   fx-sheen group relative overflow-hidden inline-flex items-center gap-2
                   px-8 py-4 bg-blue-500 hover:bg-blue-600 text-white
@@ -160,10 +161,12 @@ export default function Home() {
               >
                 Hire Me
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              </TrackedLink>
 
-              <Link
+              <TrackedLink
                 href="/free-project-cost-estimator"
+                ctaId="home_end:estimate"
+                location="home_end"
                 className="
                   inline-flex items-center gap-2
                   px-8 py-4 border border-blue-500/40 text-blue-400
@@ -173,7 +176,7 @@ export default function Home() {
               >
                 <Calculator className="w-5 h-5" />
                 Estimate Project Cost
-              </Link>
+              </TrackedLink>
             </div>
           </ScrollReveal>
         </div>

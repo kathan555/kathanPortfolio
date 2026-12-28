@@ -3,12 +3,12 @@
 import { useRef, useCallback } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
-import { Github, Linkedin, Mail, MapPin, Briefcase, Sparkles } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Briefcase, Sparkles, ArrowRight, Calendar } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { NeuralBackground } from "@/components/NeuralBackground";
 import { HeroCommandBar } from "@/components/HeroCommandBar";
 import { DecodeText } from "@/components/DecodeText";
+import { TrackedLink } from "@/components/TrackedLink";
 
 const TILT_MAX = 14;
 const SPRING = { stiffness: 280, damping: 22, mass: 0.6 };
@@ -286,7 +286,7 @@ export function HeroSection() {
             <p className="fx-rise text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl mb-10" style={rise(3)}>
               I build <span className="text-foreground font-semibold">production-grade applications with AI built in</span> —
               Blazor, WPF and ASP.NET Core for teams in legal tech, healthcare, and
-              enterprise | available to start{" "}
+              enterprise. Available to start{" "}
               <span className="text-emerald-500 font-semibold">{personalInfo.availableFrom.toLowerCase()}</span>.
             </p>
 
@@ -295,13 +295,26 @@ export function HeroSection() {
               <HeroCommandBar />
             </div>
 
-            <div className="fx-rise mb-10" style={rise(5)}>
-              <Link
-                href="/contact"
+            <div className="fx-rise mb-10 flex flex-wrap items-center gap-4" style={rise(5)}>
+              <TrackedLink
+                href="/hire"
+                ctaId="home_hero:hire"
+                location="home_hero"
                 className="fx-sheen group relative overflow-hidden inline-flex items-center gap-2 px-7 py-3.5 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-xl transition-all shadow-xl shadow-blue-500/30 hover:shadow-blue-500/45 hover:-translate-y-0.5"
               >
-                Get In Touch
-              </Link>
+                Hire Me
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </TrackedLink>
+
+              <TrackedLink
+                href={personalInfo.calendarBookingUrl}
+                ctaId="home_hero:book"
+                location="home_hero"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 border border-blue-500/40 text-blue-400 hover:bg-blue-500/10 font-semibold rounded-xl transition-all hover:-translate-y-0.5"
+              >
+                <Calendar className="w-5 h-5" />
+                Book a free 30-min call
+              </TrackedLink>
             </div>
 
             <div className="fx-rise flex items-center gap-3" style={rise(6)}>
