@@ -15,7 +15,10 @@ const DESCRIPTION =
   `Paste legacy .NET code (Web Forms, WinForms, WCF, VB.NET) and get a free AI modernization report: migration blockers, security risks, the right target on ${TARGET_RUNTIME}, and a phased plan.`;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  /* Shorter than TITLE so "%s | Kathan N. Patel" fits Google's ~60-char limit.
+     TITLE (the fuller "Instant Modernization Report" phrasing) is still used
+     for the OG and Twitter titles below. */
+  title: "Free Legacy .NET Modernization X-ray",
   description: DESCRIPTION,
   keywords: [
     "legacy .NET code analysis",

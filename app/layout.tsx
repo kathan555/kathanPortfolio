@@ -196,6 +196,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   /* No SearchAction: /blog has no ?q= search to point it at, and
                      Google retired the sitelinks search box it fed in 2024. */
                   "description": "Portfolio and hiring page for Kathan N. Patel, freelance AI & .NET Technical Lead with 8+ years of experience."
+                },
+                {
+                  /* Publisher entity for blog Article markup. Google's Article
+                     rich-result guidance wants a publisher that is an
+                     Organization with a logo ImageObject — a Person publisher
+                     is valid schema but not eligible. `founder` ties it back to
+                     the same real person the Person node describes. */
+                  "@type": "Organization",
+                  "@id": "https://kathanpatel.vercel.app/#organization",
+                  "name": "Kathan N. Patel",
+                  "url": "https://kathanpatel.vercel.app",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://kathanpatel.vercel.app/icon-512x512.png",
+                    "width": 512,
+                    "height": 512
+                  },
+                  "founder": { "@id": "https://kathanpatel.vercel.app/#person" },
+                  "sameAs": [
+                    "https://github.com/kathan555",
+                    "https://www.linkedin.com/in/kathanpatel-dev/"
+                  ]
                 }
               ]
             })

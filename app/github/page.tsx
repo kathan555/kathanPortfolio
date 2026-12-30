@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Github, Star, GitFork, ExternalLink, Code2, Clock } from "lucide-react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { getRepos, langColors } from "@/lib/github";
+import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "GitHub Showcase",
@@ -11,11 +12,21 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://kathanpatel.vercel.app" },
+    { "@type": "ListItem", position: 2, name: "GitHub", item: "https://kathanpatel.vercel.app/github" },
+  ],
+};
+
 export default async function GithubPage() {
   const repos = await getRepos();
 
   return (
     <div className="min-h-screen pt-28 pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}

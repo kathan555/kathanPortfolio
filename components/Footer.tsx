@@ -8,6 +8,7 @@ const moreLinks = [
   { label: "Cost Estimator",  href: "/free-project-cost-estimator"      },
   { label: "Code X-ray",      href: "/legacy-code-xray"                 },
   { label: "AI Integration",  href: "/ai-integration" },
+  { label: "AI Product Dev",  href: "/ai-product-development" },
   { label: "Legal Tech",      href: "/legal-tech-integration" },
 ];
 
@@ -42,8 +43,8 @@ export function Footer() {
               )}
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-              Freelance .NET Technical Lead building scalable Blazor, WPF, and
-              ASP.NET Core applications. Remote-friendly, deadline-driven.
+              Freelance AI &amp; .NET Technical Lead — AI-accelerated product and MVP
+              builds across .NET, Next.js and Node. Remote-friendly, deadline-driven.
             </p>
             {/* Social icons */}
             <div className="flex items-center gap-2.5">

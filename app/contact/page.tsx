@@ -20,6 +20,7 @@ const ContactForm = dynamic(
 import { personalInfo } from "@/lib/data";
 import { CalendarBooking } from "@/components/CalendarBooking";
 import { Mail, Phone, MapPin, Clock, Github, Linkedin } from "lucide-react";
+import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact — Book a Free Discovery Call",
@@ -109,9 +110,19 @@ const contactDetails = [
   },
 ];
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://kathanpatel.vercel.app" },
+    { "@type": "ListItem", position: 2, name: "Contact", item: "https://kathanpatel.vercel.app/contact" },
+  ],
+};
+
 export default function ContactPage() {
   return (
     <div className="min-h-screen pt-28 pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Page header */}

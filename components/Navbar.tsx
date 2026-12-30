@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import {
   Menu, X, ChevronDown,
-  Github, PenLine, Calculator, Brain, Scale, ScanSearch, Mail, FileDown,
+  Github, PenLine, Calculator, Brain, Scale, ScanSearch, Mail, FileDown, Rocket,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -35,6 +35,7 @@ const navLinks: NavLink[] = [
     icon:  null,
     desc:  "",
     children: [
+      { label: "AI Product Dev",  href: "/ai-product-development",  icon: <Rocket   className="w-4 h-4" />, desc: "Ship MVPs & products with AI"  },
       { label: "Resume",          href: "/Kathan_Patel_Resume.pdf", icon: <FileDown className="w-4 h-4" />, desc: "Download PDF", download: true },
       { label: "GitHub Showcase", href: "/github",                  icon: <Github   className="w-4 h-4" />, desc: "Open-source repositories"      },
       { label: "Legal Tech",      href: "/legal-tech-integration",  icon: <Scale    className="w-4 h-4" />, desc: "Clio & Lawmatics integrations" },

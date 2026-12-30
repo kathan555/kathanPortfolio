@@ -176,16 +176,22 @@ export function AIWorkflowSection() {
                   </p>
                 </div>
 
-                <Link
-                  href="/ai-integration"
-                  className="
-                    group mt-5 inline-flex items-center gap-1.5
-                    text-sm font-medium text-blue-400 hover:underline underline-offset-4
-                  "
-                >
-                  How I add AI to your product
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
+                <div className="mt-5 flex flex-col gap-2.5">
+                  <Link
+                    href="/ai-integration"
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:underline underline-offset-4"
+                  >
+                    How I add AI to your product
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                  <Link
+                    href="/ai-product-development"
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:underline underline-offset-4"
+                  >
+                    AI-accelerated product &amp; MVP builds
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                </div>
               </div>
             </div>
           </ScrollReveal>

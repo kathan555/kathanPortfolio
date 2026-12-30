@@ -284,9 +284,9 @@ export function HeroSection() {
             </div>
 
             <p className="fx-rise text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl mb-10" style={rise(3)}>
-              I build <span className="text-foreground font-semibold">production-grade applications with AI built in</span> —
-              Blazor, WPF and ASP.NET Core for teams in legal tech, healthcare, and
-              enterprise. Available to start{" "}
+              I ship <span className="text-foreground font-semibold">production-grade products, AI-accelerated</span> —
+              deepest in Blazor, WPF and ASP.NET Core, and building across Next.js and Node
+              for teams in legal tech, healthcare, and enterprise. Available to start{" "}
               <span className="text-emerald-500 font-semibold">{personalInfo.availableFrom.toLowerCase()}</span>.
             </p>
 

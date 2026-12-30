@@ -39,6 +39,7 @@ const LAST_MODIFIED = {
   estimator:     new Date("2026-06-11"),
   github:        new Date("2026-09-15"),  // Canonical fixed — was pointing at the homepage
   xray:          new Date("2026-09-25"),  // Page launched
+  aiProductDev:  new Date("2026-12-30"),  // AI-accelerated product development page launched
 } as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -58,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/legal-tech-integration`,      lastModified: LAST_MODIFIED.legalTech,     changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/free-project-cost-estimator`, lastModified: LAST_MODIFIED.estimator,     changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/legacy-code-xray`,            lastModified: LAST_MODIFIED.xray,          changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/ai-product-development`,       lastModified: LAST_MODIFIED.aiProductDev,  changeFrequency: "monthly", priority: 0.9  },
     { url: `${BASE}/blog`,                        lastModified: newestPost ? new Date(newestPost) : LAST_MODIFIED.home, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/github`,                      lastModified: LAST_MODIFIED.github,        changeFrequency: "weekly",  priority: 0.7  },
   ];

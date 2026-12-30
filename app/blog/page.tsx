@@ -4,6 +4,7 @@ import { Calendar, Tag, ArrowRight, PenLine, Clock } from "lucide-react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SectionArt } from "@/components/SectionArt";
 import { getAllPosts } from "@/lib/blog";
+import { jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
   /* Most posts are about AI in .NET now; "Blog" alone told search engines nothing. */
@@ -72,8 +73,42 @@ function readingTime(post: { content?: unknown[]; excerpt?: string | null; title
 export default async function BlogPage() {
   const posts = await getAllPosts();
 
+  /* ── Structured data: Blog (with its posts) + BreadcrumbList ──
+     The index was the one blog surface with no schema — posts carry
+     BlogPosting + breadcrumb, so this closes the gap. publisher points at the
+     Organization node (logo-bearing) for Article/Blog eligibility; author at
+     the Person. */
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": "https://kathanpatel.vercel.app/blog#blog",
+    name: ".NET & AI Development Blog",
+    url: "https://kathanpatel.vercel.app/blog",
+    description:
+      "Practical guides on .NET, Blazor, and adding AI to real software by Kathan N. Patel.",
+    author: { "@id": "https://kathanpatel.vercel.app/#person" },
+    publisher: { "@id": "https://kathanpatel.vercel.app/#organization" },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: `https://kathanpatel.vercel.app/blog/${p.slug}`,
+      datePublished: p.published_at ?? p.created_at,
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://kathanpatel.vercel.app" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://kathanpatel.vercel.app/blog" },
+    ],
+  };
+
   return (
     <div className="relative min-h-screen pt-28 pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(blogSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
       <SectionArt variant="circuit" side="right" at="0%" />
       <SectionArt variant="hex"     side="left"  at="45%" />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

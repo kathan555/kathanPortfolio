@@ -444,9 +444,9 @@ export const services = [
   },
   {
     icon: "🚀",
-    title: "End-to-End MVP Build",
-    desc: "Got an idea? I'll help you scope, plan sprints, and ship a working MVP fast — handling everything from database design to deployment on Azure or Vercel.",
-    tags: ["MVP", "Full-Stack", "Azure", "Sprint Planning"],
+    title: "AI-Accelerated MVP Build",
+    desc: "Got an idea? I'll scope it, plan the sprints, and ship a working MVP fast with an AI-accelerated, review-first process — across .NET, Next.js or Node, from database design to deployment on Azure or Vercel.",
+    tags: ["MVP", "AI-Accelerated", "Full-Stack", "Vercel / Azure"],
   },
 ];
 

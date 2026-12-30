@@ -31,10 +31,13 @@ const AIDemoWidget = dynamic(
     ),
   }
 );
-import { cn } from "@/lib/utils";
+import { cn, jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "AI Integration for .NET Apps — Hire a .NET AI Developer",
+  /* Trimmed so "%s | Kathan N. Patel" stays within Google's ~60-char title
+     display; the Azure OpenAI / RAG specifics carry in the description and OG
+     title. */
+  title: "Hire a .NET AI Integration Developer",
   description:
     "Hire a specialist .NET developer for Azure OpenAI, Semantic Kernel & RAG integration in Blazor and ASP.NET Core. Real C# code, live AI demo, production architecture. Serving clients in the US, UK, UAE, Australia, and worldwide.",
   keywords: [
@@ -257,9 +260,39 @@ const colorMap: Record<string, string> = {
   pink:   "bg-pink-500/10   border-pink-500/25   text-pink-400",
 };
 
+// ─── Structured data ──────────────────────────────────────────────────────────
+// Mirrors /legal-tech-integration: a Service node (provider → #person) so the
+// page's commercial intent is machine-readable, plus a breadcrumb for the SERP
+// trail. This is a core money page; it previously shipped only a canonical.
+const PAGE_URL = "https://kathanpatel.vercel.app/ai-integration";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${PAGE_URL}#service`,
+  name: "AI Integration for .NET Applications",
+  serviceType: "AI integration and LLM development for .NET software",
+  description:
+    "Azure OpenAI, Semantic Kernel and RAG integration built into production Blazor and ASP.NET Core applications in C#.",
+  provider: { "@id": "https://kathanpatel.vercel.app/#person" },
+  areaServed: "Worldwide",
+  url: PAGE_URL,
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://kathanpatel.vercel.app" },
+    { "@type": "ListItem", position: 2, name: "AI Integration", item: PAGE_URL },
+  ],
+};
+
 export default function AIIntegrationPage() {
   return (
     <div className="min-h-screen pt-28 pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── Hero ── */}

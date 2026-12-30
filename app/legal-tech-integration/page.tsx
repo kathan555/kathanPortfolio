@@ -8,7 +8,9 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { cn, jsonLd } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Clio & Lawmatics Integration Developer — Law Firm Automation in .NET",
+  /* Trimmed so "%s | Kathan N. Patel" fits Google's ~60-char limit; the law-firm
+     automation angle is carried by the OG title and the description. */
+  title: "Clio & Lawmatics Integration Developer",
   description:
     "Custom Clio, Lawmatics, Zoom and Box integrations built in ASP.NET Core and Hangfire. OAuth 2.0, scheduled sync, idempotent writes. Built a production pipeline that removed 10+ hours of manual data entry a week. Fixed-scope quotes, remote worldwide.",
   keywords: [

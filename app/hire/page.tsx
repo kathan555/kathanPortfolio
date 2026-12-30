@@ -252,6 +252,15 @@ const faqSchema = {
   })),
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://kathanpatel.vercel.app" },
+    { "@type": "ListItem", position: 2, name: "Hire", item: "https://kathanpatel.vercel.app/hire" },
+  ],
+};
+
 export default function HirePage() {
   const mailtoLink = `mailto:${personalInfo.email}?subject=Freelance%20Inquiry%20%E2%80%94%20Let%E2%80%99s%20Work%20Together&body=Hi%20Kathan%2C%0A%0AI%E2%80%99m%20interested%20in%20hiring%20you%20for%20a%20project.%0A%0AProject%20details%3A%0A-%20Type%3A%20%0A-%20Timeline%3A%20%0A-%20Budget%3A%20%0A-%20Description%3A%20%0A%0ALooking%20forward%20to%20connecting!`;
 
@@ -270,6 +279,10 @@ export default function HirePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -291,7 +304,11 @@ export default function HirePage() {
             <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-2xl">
               I&apos;m a freelance AI &amp; .NET Technical Lead with 8+ years of experience. I work with startups and
               growing businesses to add AI to their products and build Blazor web apps, WPF desktop tools, and
-              production-grade APIs — on time, within budget, and with clean code you can maintain.
+              production-grade APIs — on time, within budget, and with clean code you can maintain. Need it shipped
+              fast? See my{" "}
+              <Link href="/ai-product-development" className="text-blue-400 font-semibold hover:underline">
+                AI-accelerated product &amp; MVP builds
+              </Link>.
             </p>
             <div className="flex flex-wrap gap-4">
               <a

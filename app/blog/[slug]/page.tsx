@@ -442,7 +442,9 @@ export default async function BlogPostPage({ params }: Props) {
     inLanguage: "en",
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     author: { "@id": "https://kathanpatel.vercel.app/#person" },
-    publisher: { "@id": "https://kathanpatel.vercel.app/#person" },
+    /* Organization (not Person) so the post is eligible for Article rich
+       results — the Organization node carries the required logo. */
+    publisher: { "@id": "https://kathanpatel.vercel.app/#organization" },
   };
 
   const breadcrumbSchema = {

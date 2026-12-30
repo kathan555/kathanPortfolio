@@ -7,7 +7,10 @@ import { fmtUSD, jsonLd } from '@/lib/utils';
 const PAGE_URL = "https://kathanpatel.vercel.app/free-project-cost-estimator";
 
 export const metadata: Metadata = {
-  title: "Free AI Software Project Cost Estimator — .NET & Web Apps",
+  /* Kept under ~42 chars so the "%s | Kathan N. Patel" suffix still fits
+     inside Google's ~60-char title display. The fuller phrasing lives in the
+     OG/Twitter titles below, which truncate at a higher limit. */
+  title: "Free AI Project Cost Estimator — .NET",
   description:
     "Free AI-powered software project cost estimator. Describe your project in one step, get an instant budget range with a phase-by-phase breakdown. No sign-up.",
   keywords: [
